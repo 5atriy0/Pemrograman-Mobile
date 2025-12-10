@@ -1,83 +1,390 @@
-# TUGAS PRAKTIKUM
+<h1 align="center">LAPORAN PRAKTIKUM</h1>
+<h2 align="center">Layout dan Navigasi</h2>
+
+<p align="center">
+  <img src="https://3.bp.blogspot.com/-whSxEvHuEds/VOBUC7I5NNI/AAAAAAAAAUY/qfk23ch5o_c/s1600/logo_polinema_by_adminkerapolinema-d3b0ojd.jpg" alt="Logo Polinema" width="150">
+</p>
+
+---
+
+<div align="center">
+
+### **Dosen Pembimbing:**
+**Habibie Ed Dien, S.Kom., M.T.**
+
+---
+
+### **Disusun oleh:**
+**Nama**  : Satriyo Bagus Susianto  
+**NIM**   : 2341720249  
+**Kelas** : TI-3F  
+**Program Studi** : D-4 Teknik Informatika
+
+---
+
+### **Alamat Kampus:**
+Politeknik Negeri Malang  
+Jl. Soekarno Hatta No.9, Jatimulyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141  
+**Phone** : (0341) 404424, 404425  
+**Email** : [Polinema.ac.id](https://www.polinema.ac.id)
+
+</div>
+
+---
+
+# TUGAS PRAKTIKUM 1
 
 ## Soal 1
-Modifikasilah kode pada baris 3 di VS Code atau Editor Code favorit Anda berikut ini agar mendapatkan keluaran (output) sesuai yang diminta!
 
-Kode Dart sebelum dimodifikasi:
+Selesaikan Praktikum 1 sampai 4, lalu dokumentasikan dan push ke repository Anda berupa screenshot setiap hasil pekerjaan beserta penjelasannya di file README.md!
+
+### Praktikum 1: Membangun Layout di Flutter
+
+#### Langkah 1: Buat Project Baru
+
+Buatlah sebuah project flutter baru dengan nama layout_flutter. Atau sesuaikan style laporan praktikum yang Anda buat.
+
+![Project Baru](img/Praktikum-1/Langkah-1.png)
+
+#### Langkah 2: Buka file lib/main.dart
+
+Buka file main.dart lalu ganti dengan kode berikut. Isi nama dan NIM Anda di text title.
 
 ```dart
-void main() {
-  for (int i = 0; i < 10; i++) {
-    print('hello $(i + 2)');
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Flutter layout: Satriyo Bagus Susianto dan 2341720249',
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Flutter layout demo'),
+        ),
+        body: const Center(
+          child: Text('Hello World'),
+        ),
+      ),
+    );
   }
 }
 ```
 
-Kode Dart setelah dimodifikasi:
+![Output Langkah 2](img/Praktikum-1/Langkah-2.png)
+
+#### Langkah 3: Identifikasi layout diagram
+
+- Identifikasi baris dan kolom.
+
+  Layout utama adalah Kolom yang berisi 4 elemen (Gambar, Judul, Tombol, Deskripsi). Di dalamnya, bagian Judul dan bagian Tombol menggunakan Baris.
+
+- Apakah tata letaknya menyertakan kisi-kisi (grid)?
+
+  Tidak. Layout ini cukup diselesaikan dengan kombinasi Row dan Column.
+
+- Apakah ada elemen yang tumpang tindih?
+
+  Tidak. Semua elemen tersusun secara berurutan tanpa ada yang menumpuk (tidak butuh Stack).
+
+- Apakah UI memerlukan tab?
+
+  Tidak. UI hanya berupa satu halaman informasi statis.
+
+- Perhatikan area yang memerlukan alignment, padding, atau borders.
+
+  - Padding: Diperlukan di sekeliling teks judul, area tombol, dan deskripsi agar tidak menempel ke tepi layar.
+
+  - Alignment: Teks judul perlu rata kiri (start), sedangkan tombol-tombol perlu disebar secara merata (space evenly).
+
+#### Langkah 4: Implementasi title row
 
 ```dart
-void main() {
-  for (int i = 0; i < 10; i++) {
-    print("Nama saya adalah Satriyo, sekarang berumur ${18 - i}");
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    
+    // --- Langkah 4: Implementasi title row ---
+    Widget titleSection = Container(
+      // Soal 3: Padding di sepanjang setiap tepi sebesar 32 piksel
+      padding: const EdgeInsets.all(32), 
+      child: Row(
+        children: [
+          Expanded(
+            // Soal 1: Kolom di dalam Expanded
+            child: Column(
+              // Soal 1: Posisi kolom berada di awal baris (rata kiri)
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Soal 2: Container untuk padding bawah 8
+                Container(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: const Text(
+                    'Wisata Gunung di Batu',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                // Soal 2: Teks dengan warna abu-abu
+                Text(
+                  'Batu, Malang, Indonesia',
+                  style: TextStyle(
+                    color: Colors.grey[500],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          // Soal 3: Ikon bintang warna merah dan teks 41
+          Icon(
+            Icons.star,
+            color: Colors.red[500],
+          ),
+          const Text('41'),
+        ],
+      ),
+    );
+
+    return MaterialApp(
+      title: 'Flutter layout: Satriyo Bagus Susianto dan 2341720249',
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Satriyo Bagus Susianto - 2341720249'),
+        ),
+        // Soal 3: Mengganti body dengan variabel titleSection
+        body: Column(
+          children: [
+            titleSection,
+          ],
+        ),
+      ),
+    );
   }
 }
 ```
 
-Output:
+![Output Langkah 4](img/Praktikum-1/Langkah-4.png)
 
-![Output Soal 1](img/OutputSoal1.png)
+---
+
+### Praktikum 2: Implementasi button row
+
+#### Langkah 1: Buat method Column _buildButtonColumn
+
+Bagian tombol berisi 3 kolom yang menggunakan tata letak yang sama—sebuah ikon di atas baris teks. Kolom pada baris ini diberi jarak yang sama, dan teks serta ikon diberi warna primer.
+
+Karena kode untuk membangun setiap kolom hampir sama, buatlah metode pembantu pribadi bernama buildButtonColumn(), yang mempunyai parameter warna, Icon dan Text, sehingga dapat mengembalikan kolom dengan widgetnya sesuai dengan warna tertentu.
+
+lib/main.dart (_buildButtonColumn)
+
+```dart
+  Column _buildButtonColumn(Color color, IconData icon, String label) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Icon(icon, color: color),
+        Container(
+          margin: const EdgeInsets.only(top: 8),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w400,
+              color: color,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+```
+
+![Output Langkah 1](img/Praktikum-2/Langkah-1.png)
+
+#### Langkah 2: Buat widget buttonSection
+
+Buat Fungsi untuk menambahkan ikon langsung ke kolom. Teks berada di dalam Container dengan margin hanya di bagian atas, yang memisahkan teks dari ikon.
+
+Bangun baris yang berisi kolom-kolom ini dengan memanggil fungsi dan set warna, Icon, dan teks khusus melalui parameter ke kolom tersebut. Sejajarkan kolom di sepanjang sumbu utama menggunakan MainAxisAlignment.spaceEvenly untuk mengatur ruang kosong secara merata sebelum, di antara, dan setelah setiap kolom. Tambahkan kode berikut tepat di bawah deklarasi titleSection di dalam metode build():
+
+lib/main.dart (buttonSection)
+
+```dart
+    Color color = Theme.of(context).primaryColor;
+
+    Widget buttonSection = Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        _buildButtonColumn(color, Icons.call, 'CALL'),
+        _buildButtonColumn(color, Icons.near_me, 'ROUTE'),
+        _buildButtonColumn(color, Icons.share, 'SHARE'),
+      ],
+    );
+```
+
+#### Langkah 3: Tambah button section ke body
+
+Tambahkan variabel buttonSection ke dalam body seperti berikut:
+
+```dart
+    return MaterialApp(
+      title: 'Flutter layout: Satriyo Bagus Susianto dan 2341720249',
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Satriyo Bagus Susianto - 2341720249'),
+        ),
+        // Soal 3: Mengganti body dengan variabel titleSection
+        body: Column(
+          children: [
+            titleSection,
+            buttonSection,
+          ],
+        ),
+      ),
+    );
+```
+
+![Output Langkah 2 dan 3](img/Praktikum-2/Langkah-3.png)
+
+---
+
+### Praktikum 3: Implementasi text section
+
+#### Langkah 1: Buat widget textSection
+
+Tentukan bagian teks sebagai variabel. Masukkan teks ke dalam Container dan tambahkan padding di sepanjang setiap tepinya. Tambahkan kode berikut tepat di bawah deklarasi buttonSection:
+
+```dart
+    Widget textSection = Container(
+      padding: const EdgeInsets.all(32),
+      child: const Text(
+        'Carilah teks di internet yang sesuai '
+        'dengan foto atau tempat wisata yang ingin '
+        'Anda tampilkan. '
+        'Tambahkan nama dan NIM Anda sebagai '
+        'identitas hasil pekerjaan Anda. '
+        'Selamat mengerjakan 🙂.',
+        softWrap: true,
+      ),
+    );
+```
+
+Dengan memberi nilai softWrap = true, baris teks akan memenuhi lebar kolom sebelum membungkusnya pada batas kata.
+
+#### Langkah 2: Tambahkan variabel text section ke body
+
+Tambahkan widget variabel textSection ke dalam body seperti berikut:
+
+```dart
+    return MaterialApp(
+      title: 'Flutter layout: Satriyo Bagus Susianto dan 2341720249',
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Satriyo Bagus Susianto - 2341720249'),
+        ),
+        // Soal 3: Mengganti body dengan variabel titleSection
+        body: Column(
+          children: [
+            titleSection,
+            buttonSection,
+            textSection,
+          ],
+        ),
+      ),
+    );
+```
+
+![Output Langkah 1 dan 2](img/Praktikum-3/Langkah-2.png)
+
+---
+
+### Praktikum 4: Implementasi image section
+
+#### Langkah 1: Siapkan aset gambar
+
+Anda dapat mencari gambar di internet yang ingin ditampilkan. Buatlah folder images di root project layout_flutter. Masukkan file gambar tersebut ke folder images, lalu set nama file tersebut ke file pubspec.yaml seperti berikut:
+
+```dart
+  assets:
+    - images/bns.png
+```
+
+#### Langkah 2: Tambahkan gambar ke body
+
+Tambahkan aset gambar ke dalam body seperti berikut:
+
+```dart
+        body: Column(
+          children: [
+            Image.asset(
+              'images/bns.png',
+              width: 600,
+              height: 240,
+              fit: BoxFit.cover,
+            ),
+            titleSection,
+            buttonSection,
+            textSection,
+          ],
+        ),
+```
+
+BoxFit.cover memberi tahu kerangka kerja bahwa gambar harus sekecil mungkin tetapi menutupi seluruh kotak rendernya.
+
+#### Langkah 3: Terakhir, ubah menjadi ListView
+
+Pada langkah terakhir ini, atur semua elemen dalam ListView, bukan Column, karena ListView mendukung scroll yang dinamis saat aplikasi dijalankan pada perangkat yang resolusinya lebih kecil.
+
+```dart
+        body: ListView(
+          children: [
+            Image.asset(
+              'images/bns.png',
+              width: 600,
+              height: 240,
+              fit: BoxFit.cover,
+            ),
+            titleSection,
+            buttonSection,
+            textSection,
+          ],
+        ),
+```
+
+![Output Praktikum 4](img/Praktikum-4/Output.png)
+
+---
 
 ## Soal 2
-Mengapa sangat penting untuk memahami bahasa pemrograman Dart sebelum kita menggunakan framework Flutter ? Jelaskan!
 
-Jawaban:
-Karena Flutter dibangun sepenuhnya dengan bahasa dart. Semua logika, widget, state management, hingga interaksi antar-komponen ditulis menggunakan Dart. Jika kita tidak menguasai dasar-dasar Dart, seperti variabel, fungsi, perulangan, class, objek, dan konsep OOP, maka kita akan kesulitan memahami cara kerja Flutter.
+Silakan implementasikan di project baru "basic_layout_flutter" dengan mengakses sumber ini: https://docs.flutter.dev/codelabs/layout-basics
+
+File Project:
+
+![Project](img/TugasPraktikum-1/Soal2-Project.png)
+
+Output:
+
+![Output](img/TugasPraktikum-1/Soal2-Output.png)
+
+---
 
 ## Soal 3
-Rangkumlah materi dari codelab ini menjadi poin-poin penting yang dapat Anda gunakan untuk membantu proses pengembangan aplikasi mobile menggunakan framework Flutter.
 
-Jawaban:
-Bahasa Dart merupakan inti dari framework Flutter, sehingga pemahaman Dart menjadi dasar penting dalam pengembangan aplikasi mobile. Dart dirancang sebagai bahasa modern dengan fitur productive tooling, garbage collection, type-safe, serta portabilitas tinggi yang memungkinkan kode berjalan di berbagai platform, baik web melalui JavaScript maupun native ARM/x86. Sejak diluncurkan pada tahun 2011 dan stabil di tahun 2013, Dart telah berevolusi dari fokus pada pengembangan web menjadi fondasi utama untuk Flutter, terutama setelah hadirnya Dart 2.0 di tahun 2018. Cara kerja Dart mendukung dua mode eksekusi, yaitu Just-In-Time (JIT) yang berguna saat pengembangan karena mendukung debugging dan hot reload, serta Ahead-Of-Time (AOT) yang menghasilkan performa tinggi pada aplikasi produksi. Struktur bahasa Dart mirip dengan C dan JavaScript sehingga relatif mudah dipahami, namun tetap memiliki kekuatan penuh bahasa berorientasi objek (OOP) dengan konsep class, objek, inheritance, encapsulation, dan polymorphism. Semua tipe data di Dart adalah objek sehingga operator dapat didefinisikan ulang sesuai kebutuhan. Untuk berlatih, pengembang dapat menggunakan DartPad sebagai tool online atau menjalankan kode secara lokal menggunakan perintah dart run. Program Dart selalu dimulai dari function main(), di mana function berdiri sendiri sedangkan method terikat pada class. Kesimpulannya, memahami Dart akan sangat mempermudah dalam menguasai Flutter karena seluruh komponen Flutter ditulis dengan bahasa ini; penguasaan dasar sintaks, OOP, serta cara kerja kompilasi JIT dan AOT akan membuat pengembangan aplikasi lebih produktif, cepat, sekaligus menghasilkan performa yang optimal.
+Kumpulkan link commit repository GitHub Anda kepada dosen yang telah disepakati!
 
-## Soal 4
-Buatlah penjelasan dan contoh eksekusi kode tentang perbedaan Null Safety dan Late variabel !
+Done
 
-Jawaban:
-Dart punya fitur null safety yang mencegah error akibat penggunaan variabel bernilai null tanpa sengaja. Secara default, variabel di Dart tidak boleh null kecuali didefinisikan dengan tanda tanya ?. Misalnya String? nama; berarti variabel nama bisa bernilai null. Fitur ini penting karena membantu mencegah bug seperti NullPointerException.
-Sementara itu, late variable digunakan ketika kita ingin mendeklarasikan variabel tanpa langsung memberi nilai, tapi kita yakin variabel tersebut akan diisi sebelum dipakai. Kata kunci late memberitahu Dart bahwa variabel tidak null, hanya saja nilainya diberikan belakangan.
-
-Kode Dart Null Safety:
-
-```dart
-void main() {
-  // Variabel biasa tidak boleh null
-  String nama = "Satriyo";
-  print(nama);
-
-  // Variabel nullable (bisa null)
-  String? alamat;
-  alamat = null;
-  print(alamat);
-}
-```
-
-Output:
-
-![Output Kode Null Safety](img/OutputNullSafety.png)
-
-Kode Dart Late Variable:
-
-```dart
-void main() {
-  late String namaLengkap;
-
-  // Variabel late
-  namaLengkap = "Satriyo Bagus";
-  print(namaLengkap);
-}
-```
-
-Output:
-
-![Output Kode Late Variable](img/OutputLateVariable.png)
-
+---
