@@ -547,3 +547,70 @@ Untuk menambahkan sentuhan, letakkan cursor pada widget pembuka Card. Kemudian g
 ![Langkah 7](img/Praktikum-5/Langkah-7.png)
 
 ---
+
+# TUGAS PRAKTIKUM 2
+
+## Soal 1
+
+Untuk melakukan pengiriman data ke halaman berikutnya, cukup menambahkan informasi arguments pada penggunaan Navigator. Perbarui kode pada bagian Navigator menjadi seperti berikut.
+
+```dart
+Navigator.pushNamed(context, '/item', arguments: item);
+```
+
+---
+
+## Soal 2
+
+Pembacaan nilai yang dikirimkan pada halaman sebelumnya dapat dilakukan menggunakan ModalRoute. Tambahkan kode berikut pada blok fungsi build dalam halaman ItemPage. Setelah nilai didapatkan, anda dapat menggunakannya seperti penggunaan variabel pada umumnya. (https://docs.flutter.dev/cookbook/navigation/navigate-with-arguments)
+
+```dart
+final itemArgs = ModalRoute.of(context)!.settings.arguments as Item;
+```
+
+---
+
+## Soal 3
+
+Pada hasil akhir dari aplikasi belanja yang telah anda selesaikan, tambahkan atribut foto produk, stok, dan rating. Ubahlah tampilan menjadi GridView seperti di aplikasi marketplace pada umumnya.
+
+![Hasil Akhir](img/TugasPraktikum-2/Soal-3.1.png)
+
+![Hasil Akhir](img/TugasPraktikum-2/Soal-3.2.png)
+
+---
+
+## Soal 4
+
+Silakan implementasikan Hero widget pada aplikasi belanja Anda dengan mempelajari dari sumber ini: https://docs.flutter.dev/cookbook/navigation/hero-animations
+
+```dart
+                    child: Hero(
+                      tag: item.name,
+                      child: ClipRRect(
+                        borderRadius: const BorderRadius.vertical(
+                          top: Radius.circular(12),
+                        ),
+                        child: Image.asset(
+                          item.imageUrl,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            return Container(
+                              color: Colors.grey[300],
+                              child: const Icon(
+                                Icons.shopping_bag,
+                                size: 50,
+                                color: Colors.grey,
+                              ),
+                            );
+                          },
+                        ),
+```
+
+---
+
+## Soal 5
+
+Sesuaikan dan modifikasi tampilan sehingga menjadi aplikasi yang menarik. Selain itu, pecah widget menjadi kode yang lebih kecil. Tambahkan Nama dan NIM di footer aplikasi belanja Anda.
+
